@@ -1,0 +1,32 @@
+digraph G {
+rankdir=LR; nodesep=0.5; ranksep=0.9; fontname="Helvetica"; labelloc=t; fontsize=20;
+label="Candidate workflow: states, transitions and who may make them";
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.15,0.08"];
+edge [fontname="Helvetica", fontsize=10];
+DRAFT [label="DRAFT\nrecruiter: (not visible to recruiters)\ncandidate: Draft\n[open]", fillcolor="#cfe8ff"];
+SUBMITTED [label="SUBMITTED\nrecruiter: New application\ncandidate: Submitted\n[open]", fillcolor="#cfe8ff"];
+SCREENING [label="SCREENING\nrecruiter: Screening\ncandidate: In review\n[pending]", fillcolor="#ffe9b3"];
+SHORTLISTED [label="SHORTLISTED\nrecruiter: Shortlisted\ncandidate: In review\n[pending]", fillcolor="#ffe9b3"];
+INTERVIEW [label="INTERVIEW\nrecruiter: Interview stage\ncandidate: Interview\n[pending]", fillcolor="#ffe9b3"];
+OFFER [label="OFFER\nrecruiter: Offer extended\ncandidate: Offer received\n[pending]", fillcolor="#ffe9b3"];
+HIRED [label="HIRED\nrecruiter: Hired\ncandidate: Hired\n[closed]", fillcolor="#c6efce", peripheries=2];
+REJECTED [label="REJECTED\nrecruiter: Rejected\ncandidate: Not selected\n[closed]", fillcolor="#f8c9c9", peripheries=2];
+WITHDRAWN [label="WITHDRAWN\nrecruiter: Withdrawn / offer declined\ncandidate: Withdrawn\n[closed]", fillcolor="#e0e0e0", peripheries=2];
+DRAFT -> SUBMITTED [label="submit\nowner, agent", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+SUBMITTED -> SCREENING [label="start_screening\nrecruiter", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+SCREENING -> SHORTLISTED [label="shortlist\nrecruiter", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+SHORTLISTED -> INTERVIEW [label="schedule_interview\nrecruiter", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+INTERVIEW -> OFFER [label="extend_offer\nrecruiter, requester", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+OFFER -> HIRED [label="accept_offer\nowner", color="#1f3a93", fontcolor="#1f3a93", style=solid];
+SUBMITTED -> REJECTED [label="reject\nrecruiter", color="#c0392b", fontcolor="#c0392b", style=dashed];
+SCREENING -> REJECTED [label="reject\nrecruiter", color="#c0392b", fontcolor="#c0392b", style=dashed];
+SHORTLISTED -> REJECTED [label="reject\nrecruiter, requester", color="#c0392b", fontcolor="#c0392b", style=dashed];
+INTERVIEW -> REJECTED [label="reject\nrecruiter, requester", color="#c0392b", fontcolor="#c0392b", style=dashed];
+OFFER -> REJECTED [label="rescind_offer\nrecruiter, requester", color="#c0392b", fontcolor="#c0392b", style=dashed];
+DRAFT -> WITHDRAWN [label="withdraw\nowner, agent", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+SUBMITTED -> WITHDRAWN [label="withdraw\nowner, agent", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+SCREENING -> WITHDRAWN [label="withdraw\nowner, agent", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+SHORTLISTED -> WITHDRAWN [label="withdraw\nowner, agent", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+INTERVIEW -> WITHDRAWN [label="withdraw\nowner, agent", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+OFFER -> WITHDRAWN [label="decline_offer\nowner", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+}

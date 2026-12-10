@@ -1,0 +1,158 @@
+Validation log - python 3.12.3, sqlite 3.45.1
+
+==============================================================================
+T01 - Normal input
+==============================================================================
+$ python src/run_pipeline.py run --input input/practice-data.csv --out-dir output
+input=input/practice-data.csv
+records_in=24 records_out=24 valid=24 invalid=0
+  W_DATE_NOT_ISO: 24
+  flag CLOSED_OUTCOME_UNSPECIFIED: 5
+  flag NO_RECRUITER_ASSIGNED: 7
+  state_resolution assumed_entry_stage: 10
+  state_resolution exact: 9
+  state_resolution terminal_outcome_unspecified: 5
+written: output/workflow-output.csv and workflow-output.json
+[exit code 0]
+checks: ok: exit code 0 | ok: 24 records in | ok: 24 records out | ok: 24 VALID / 0 INVALID | ok: original 5 columns identical to input, same order | ok: 24 W_DATE_NOT_ISO warnings, dates kept as-is
+RESULT T01: PASS
+
+==============================================================================
+T02 - Missing or empty input
+==============================================================================
+$ python src/run_pipeline.py run --input tests/data/empty.csv --out-dir <tmp>/empty
+ERROR INPUT_EMPTY: no data rows found
+No output written.
+[exit code 2]
+checks: ok: exit code 2 | ok: INPUT_EMPTY reported | ok: no output files written
+RESULT T02: PASS
+
+==============================================================================
+T03 - Constraint violation
+==============================================================================
+$ python src/run_pipeline.py run --input tests/data/violation.csv --out-dir <tmp>/violation
+input=tests/data/violation.csv
+records_in=6 records_out=6 valid=1 invalid=5
+  E_BAD_ID_FORMAT: 1
+  E_BAD_REVIEWER_ROLE: 1
+  E_BAD_ROLE: 1
+  E_BAD_STATUS: 1
+  E_DUPLICATE_ID: 1
+  state_resolution exact: 1
+written: <tmp>/violation/workflow-output.csv and workflow-output.json
+[exit code 0]
+checks: ok: exit code 0 (file processed) | ok: error codes per row match | ok: exactly 1 VALID, 5 INVALID | ok: invalid rows get no workflow_state
+RESULT T03: PASS
+
+==============================================================================
+T04 - Missing value in a record
+==============================================================================
+$ python src/run_pipeline.py run --input tests/data/missing-value.csv --out-dir <tmp>/missing
+input=tests/data/missing-value.csv
+records_in=3 records_out=3 valid=1 invalid=2
+  E_MISSING_FIELD:reviewer_role: 1
+  E_MISSING_FIELD:status: 1
+  state_resolution exact: 1
+written: <tmp>/missing/workflow-output.csv and workflow-output.json
+[exit code 0]
+checks: ok: row 2 INVALID with E_MISSING_FIELD:status | ok: row 3 INVALID with E_MISSING_FIELD:reviewer_role | ok: blank status NOT silently filled | ok: blank reviewer_role NOT silently filled | ok: row 1 still VALID
+RESULT T04: PASS
+
+==============================================================================
+T05 - Permission allowed
+==============================================================================
+$ python src/run_pipeline.py check --role recruiter --from SCREENING --to SHORTLISTED
+ALLOWED role=recruiter SCREENING->SHORTLISTED reason=ALLOWED
+[exit code 0]
+checks: ok: exit code 0 | ok: reason ALLOWED
+RESULT T05: PASS
+
+==============================================================================
+T06 - Permission denied: agent cannot accept offer
+==============================================================================
+$ python src/run_pipeline.py check --role agent --from OFFER --to HIRED
+DENIED role=agent OFFER->HIRED reason=ROLE_NOT_PERMITTED
+[exit code 1]
+checks: ok: exit code 1 | ok: reason ROLE_NOT_PERMITTED
+RESULT T06: PASS
+
+==============================================================================
+T07 - Viewer is read-only
+==============================================================================
+$ python src/run_pipeline.py check --role viewer --from SUBMITTED --to SCREENING
+DENIED role=viewer SUBMITTED->SCREENING reason=READ_ONLY_ROLE
+[exit code 1]
+(derived) viewer allowed in 0 of 81 state pairs
+checks: ok: exit code 1 | ok: reason READ_ONLY_ROLE | ok: viewer allowed in 0 of 81 state pairs
+RESULT T07: PASS
+
+==============================================================================
+T08 - Illegal skip of stages
+==============================================================================
+$ python src/run_pipeline.py check --role recruiter --from SUBMITTED --to OFFER
+DENIED role=recruiter SUBMITTED->OFFER reason=NO_SUCH_TRANSITION
+[exit code 1]
+checks: ok: exit code 1 | ok: reason NO_SUCH_TRANSITION
+RESULT T08: PASS
+
+==============================================================================
+T09 - Terminal state has no exits
+==============================================================================
+$ python src/run_pipeline.py check --role recruiter --from HIRED --to SCREENING
+DENIED role=recruiter HIRED->SCREENING reason=TERMINAL_STATE
+[exit code 1]
+(derived) allowed moves out of terminal states (all roles) = 0
+checks: ok: exit code 1 | ok: reason TERMINAL_STATE | ok: 0 allowed moves out of HIRED/REJECTED/WITHDRAWN for any role
+RESULT T09: PASS
+
+==============================================================================
+T10 - Original inputs unmodified; JSON input equals CSV input
+==============================================================================
+$ python src/run_pipeline.py run --input input/mock-input.json --out-dir <tmp>/json
+input=input/mock-input.json
+records_in=24 records_out=24 valid=24 invalid=0
+  W_DATE_NOT_ISO: 24
+  flag CLOSED_OUTCOME_UNSPECIFIED: 5
+  flag NO_RECRUITER_ASSIGNED: 7
+  state_resolution assumed_entry_stage: 10
+  state_resolution exact: 9
+  state_resolution terminal_outcome_unspecified: 5
+written: <tmp>/json/workflow-output.csv and workflow-output.json
+[exit code 0]
+sha256 data-dictionary.csv: expected e796ef36cd78... actual e796ef36cd78...
+sha256 mock-input.json: expected 670ba7a426fe... actual 670ba7a426fe...
+sha256 practice-data.csv: expected 8471d7e6664c... actual 8471d7e6664c...
+sha256 validation-template.csv: expected 559469c6637a... actual 559469c6637a...
+checks: ok: all input checksums unchanged after every run | ok: JSON input gives byte-identical output to CSV input
+RESULT T10: PASS
+
+==============================================================================
+T11 - SQL schema enforces permissions and constraints
+==============================================================================
+agent OFFER->HIRED: BLOCKED (transition not permitted for this role)
+viewer OFFER->HIRED: BLOCKED (transition not permitted for this role)
+owner INTERVIEW->HIRED with wrong from_state: BLOCKED (from_state does not match the application current state)
+owner OFFER->HIRED: accepted
+terminal HIRED->SCREENING: BLOCKED (transition not permitted for this role)
+bad application_id: BLOCKED (CHECK constraint failed: application_id GLOB 'APPLICATION-[0-9][0-9][0-9][0-9]')
+bad role: BLOCKED (CHECK constraint failed: role IN ('owner', 'agent', 'requester'))
+status/state mismatch: BLOCKED (status does not match workflow_state)
+final state of APPLICATION-9201 = ('HIRED', 'closed')
+checks: ok: agent accept blocked | ok: viewer accept blocked | ok: wrong from_state blocked | ok: owner accept accepted | ok: state/status updated to HIRED/closed | ok: exit from terminal blocked | ok: bad id blocked | ok: bad role blocked | ok: status/state mismatch blocked
+RESULT T11: PASS
+
+==============================================================================
+T12 - Exhaustive matrix: engine = SQL = workflow.json
+==============================================================================
+combinations tested = 405; expected allowed (from workflow.json role lists) = 27; engine allowed = 27; SQL allowed = 27
+checks: ok: 405 combinations tested | ok: engine == workflow.json | ok: SQL triggers == workflow.json
+RESULT T12: PASS
+
+==============================================================================
+T13 - Reviewer / outcome flags on practice data
+==============================================================================
+counted straight from input/practice-data.csv: active+viewer=7, closed=5
+checks: ok: NO_RECRUITER_ASSIGNED count matches raw count | ok: CLOSED_OUTCOME_UNSPECIFIED count matches raw count | ok: viewer-reviewed pending rows offer reviewer no actions
+RESULT T13: PASS
+
+SUMMARY: 13 of 13 validation cases PASS

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Application record (input)",
+  "description": "One row of practice-data.csv. Synthetic. Strings only; application_id must stay text. workflow_state is optional and only used when the exact stage is known.",
+  "type": "object",
+  "required": ["application_id", "role", "status", "submitted_date", "reviewer_role"],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {"type": "string", "pattern": "^APPLICATION-\\d{4}$"},
+    "role": {"enum": ["owner", "agent", "requester"]},
+    "status": {"enum": ["open", "pending", "closed"]},
+    "submitted_date": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO 8601 date/time per data-dictionary.csv. The practice file holds placeholders ('Submitted Date 1'); these raise warning W_DATE_NOT_ISO and are kept unchanged."
+    },
+    "reviewer_role": {"enum": ["recruiter", "viewer"]},
+    "workflow_state": {
+      "enum": ["DRAFT", "SUBMITTED", "SCREENING", "SHORTLISTED", "INTERVIEW", "OFFER", "HIRED", "REJECTED", "WITHDRAWN"]
+    }
+  }
+}

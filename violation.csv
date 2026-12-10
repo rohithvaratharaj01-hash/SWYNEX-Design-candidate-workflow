@@ -1,0 +1,7 @@
+application_id,role,status,submitted_date,reviewer_role
+APPLICATION-9101,owner,open,2026-01-05,recruiter
+APPLICATION-9102,hacker,open,2026-01-05,recruiter
+APPLICATION-9103,owner,archived,2026-01-05,recruiter
+APPLICATION-9104,owner,open,2026-01-05,admin
+APP-9105,owner,open,2026-01-05,recruiter
+APPLICATION-9101,agent,pending,2026-01-06,viewer

@@ -1,0 +1,25 @@
+application_id,role,status,submitted_date,reviewer_role,validation_result,errors,warnings,submitted_date_iso,workflow_state,state_resolution,recruiter_label,candidate_label,role_actions,reviewer_actions,flags
+APPLICATION-0001,owner,pending,Submitted Date 1,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0002,agent,pending,Submitted Date 2,viewer,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0003,owner,pending,Submitted Date 3,viewer,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0004,requester,closed,Submitted Date 4,recruiter,VALID,,W_DATE_NOT_ISO,,,terminal_outcome_unspecified,Closed (outcome not recorded),Closed,(none - terminal),(none - terminal),CLOSED_OUTCOME_UNSPECIFIED
+APPLICATION-0005,agent,closed,Submitted Date 5,viewer,VALID,,W_DATE_NOT_ISO,,,terminal_outcome_unspecified,Closed (outcome not recorded),Closed,(none - terminal),(none - terminal),CLOSED_OUTCOME_UNSPECIFIED
+APPLICATION-0006,requester,pending,Submitted Date 1,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,(none),shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0007,owner,closed,Submitted Date 2,recruiter,VALID,,W_DATE_NOT_ISO,,,terminal_outcome_unspecified,Closed (outcome not recorded),Closed,(none - terminal),(none - terminal),CLOSED_OUTCOME_UNSPECIFIED
+APPLICATION-0008,agent,pending,Submitted Date 3,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0009,agent,pending,Submitted Date 4,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0010,requester,closed,Submitted Date 5,viewer,VALID,,W_DATE_NOT_ISO,,,terminal_outcome_unspecified,Closed (outcome not recorded),Closed,(none - terminal),(none - terminal),CLOSED_OUTCOME_UNSPECIFIED
+APPLICATION-0011,agent,open,Submitted Date 1,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0012,owner,closed,Submitted Date 2,recruiter,VALID,,W_DATE_NOT_ISO,,,terminal_outcome_unspecified,Closed (outcome not recorded),Closed,(none - terminal),(none - terminal),CLOSED_OUTCOME_UNSPECIFIED
+APPLICATION-0013,owner,pending,Submitted Date 3,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0014,requester,pending,Submitted Date 4,recruiter,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,(none),shortlist->SHORTLISTED; reject->REJECTED,
+APPLICATION-0015,owner,open,Submitted Date 5,viewer,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0016,owner,open,Submitted Date 1,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0017,owner,open,Submitted Date 2,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0018,requester,open,Submitted Date 3,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,(none),start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0019,agent,pending,Submitted Date 4,viewer,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0020,requester,open,Submitted Date 5,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,(none),start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0021,agent,pending,Submitted Date 1,viewer,VALID,,W_DATE_NOT_ISO,,SCREENING,assumed_entry_stage,Screening,In review,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0022,owner,open,Submitted Date 2,recruiter,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,start_screening->SCREENING; reject->REJECTED,
+APPLICATION-0023,agent,open,Submitted Date 3,viewer,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED
+APPLICATION-0024,owner,open,Submitted Date 4,viewer,VALID,,W_DATE_NOT_ISO,,SUBMITTED,exact,New application,Submitted,withdraw->WITHDRAWN,(none),NO_RECRUITER_ASSIGNED

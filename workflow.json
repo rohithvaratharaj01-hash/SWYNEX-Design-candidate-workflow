@@ -1,0 +1,46 @@
+{
+  "name": "candidate-workflow",
+  "version": "1.0",
+  "note": "Single source of truth for states, transitions and permissions. Synthetic practice design (SWYNEX Task 1). schema.sql seed, docs and the engine are all built from this file.",
+  "roles": {
+    "owner":     {"side": "candidate", "description": "Candidate who owns the application"},
+    "agent":     {"side": "candidate", "description": "Authorised representative acting on behalf of the owner"},
+    "requester": {"side": "employer",  "description": "Hiring manager who raised the job requisition"},
+    "recruiter": {"side": "employer",  "description": "Recruiter who reviews and moves applications"},
+    "viewer":    {"side": "read_only", "description": "Read-only reviewer; holds no transition permissions"}
+  },
+  "input_role_values": ["owner", "agent", "requester"],
+  "input_reviewer_role_values": ["recruiter", "viewer"],
+  "input_status_values": ["open", "pending", "closed"],
+  "entry_state_for_status": {"open": "SUBMITTED", "pending": "SCREENING", "closed": null},
+  "states": {
+    "DRAFT":       {"coarse_status": "open",    "terminal": false, "holder": "candidate", "recruiter_label": "(not visible to recruiters)", "candidate_label": "Draft"},
+    "SUBMITTED":   {"coarse_status": "open",    "terminal": false, "holder": "recruiter", "recruiter_label": "New application",     "candidate_label": "Submitted"},
+    "SCREENING":   {"coarse_status": "pending", "terminal": false, "holder": "recruiter", "recruiter_label": "Screening",           "candidate_label": "In review"},
+    "SHORTLISTED": {"coarse_status": "pending", "terminal": false, "holder": "recruiter", "recruiter_label": "Shortlisted",         "candidate_label": "In review"},
+    "INTERVIEW":   {"coarse_status": "pending", "terminal": false, "holder": "joint",     "recruiter_label": "Interview stage",     "candidate_label": "Interview"},
+    "OFFER":       {"coarse_status": "pending", "terminal": false, "holder": "candidate", "recruiter_label": "Offer extended",      "candidate_label": "Offer received"},
+    "HIRED":       {"coarse_status": "closed",  "terminal": true,  "holder": "none",      "recruiter_label": "Hired",               "candidate_label": "Hired"},
+    "REJECTED":    {"coarse_status": "closed",  "terminal": true,  "holder": "none",      "recruiter_label": "Rejected",            "candidate_label": "Not selected"},
+    "WITHDRAWN":   {"coarse_status": "closed",  "terminal": true,  "holder": "none",      "recruiter_label": "Withdrawn / offer declined", "candidate_label": "Withdrawn"}
+  },
+  "transitions": [
+    {"id": "TR01", "action": "submit",             "from": "DRAFT",       "to": "SUBMITTED",   "roles": ["owner", "agent"]},
+    {"id": "TR02", "action": "start_screening",    "from": "SUBMITTED",   "to": "SCREENING",   "roles": ["recruiter"]},
+    {"id": "TR03", "action": "shortlist",          "from": "SCREENING",   "to": "SHORTLISTED", "roles": ["recruiter"]},
+    {"id": "TR04", "action": "schedule_interview", "from": "SHORTLISTED", "to": "INTERVIEW",   "roles": ["recruiter"]},
+    {"id": "TR05", "action": "extend_offer",       "from": "INTERVIEW",   "to": "OFFER",       "roles": ["recruiter", "requester"]},
+    {"id": "TR06", "action": "accept_offer",       "from": "OFFER",       "to": "HIRED",       "roles": ["owner"]},
+    {"id": "TR07", "action": "reject",             "from": "SUBMITTED",   "to": "REJECTED",    "roles": ["recruiter"]},
+    {"id": "TR08", "action": "reject",             "from": "SCREENING",   "to": "REJECTED",    "roles": ["recruiter"]},
+    {"id": "TR09", "action": "reject",             "from": "SHORTLISTED", "to": "REJECTED",    "roles": ["recruiter", "requester"]},
+    {"id": "TR10", "action": "reject",             "from": "INTERVIEW",   "to": "REJECTED",    "roles": ["recruiter", "requester"]},
+    {"id": "TR11", "action": "rescind_offer",      "from": "OFFER",       "to": "REJECTED",    "roles": ["recruiter", "requester"]},
+    {"id": "TR12", "action": "withdraw",           "from": "DRAFT",       "to": "WITHDRAWN",   "roles": ["owner", "agent"]},
+    {"id": "TR13", "action": "withdraw",           "from": "SUBMITTED",   "to": "WITHDRAWN",   "roles": ["owner", "agent"]},
+    {"id": "TR14", "action": "withdraw",           "from": "SCREENING",   "to": "WITHDRAWN",   "roles": ["owner", "agent"]},
+    {"id": "TR15", "action": "withdraw",           "from": "SHORTLISTED", "to": "WITHDRAWN",   "roles": ["owner", "agent"]},
+    {"id": "TR16", "action": "withdraw",           "from": "INTERVIEW",   "to": "WITHDRAWN",   "roles": ["owner", "agent"]},
+    {"id": "TR17", "action": "decline_offer",      "from": "OFFER",       "to": "WITHDRAWN",   "roles": ["owner"]}
+  ]
+}
